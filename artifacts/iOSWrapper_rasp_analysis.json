@@ -420,7 +420,7 @@
   },
   "chomper_emulation": {
     "version": "0.3.8",
-    "rootfs": "/Users/leeksov/rootfs/ios/",
+    "rootfs": "/path/to/ios/rootfs",
     "validated_decoder": "sub_6D90C initializes the key/IV context from the leading 32-bit seed and table 0x322CF4; sub_53BA8/sub_538EC decrypts the remaining bytes.",
     "recovered_files": [
       {
