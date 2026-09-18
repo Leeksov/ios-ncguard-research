@@ -1,13 +1,13 @@
 # Security notice
 
-The recovered legacy policy contains cloud credentials. They are intentionally redacted from all repository artifacts and documentation.
+This is a closed research repository. It intentionally retains the proprietary framework, embedded resources, recovered policy files, and the legacy AWS credentials exactly as recovered.
 
-Do not commit:
+Repository controls:
 
-- the original application or framework binary;
-- IDA databases;
-- unredacted policy files;
-- iOS rootfs content;
-- access keys, secret keys, tokens, or private customer data.
+- keep visibility private and restrict membership;
+- do not publish forks, archives, CI logs, or artifacts;
+- do not run workflows that upload samples or policy files to third-party services;
+- keep IDA databases, iOS rootfs content, and unrelated host-application files local;
+- expect secret-scanning or push-protection alerts for `private-artifacts/policy_gamania.json`.
 
-The exposed legacy credentials should be treated as compromised and rotated by their owner.
+The credentials are preserved as research evidence, but should be treated as sensitive and potentially compromised. Their inclusion is intentional.

@@ -52,7 +52,7 @@ Reporting uses HTTPS/CloudFront and targets `bunnahabhain.ncsoft.com`.
 - report backend: S3, region `ap-southeast-1`
 - bucket: `ncgm-tw-log`
 
-The original policy contains an AWS access-key pair in plaintext. It has been redacted from this repository. Treat the exposed credentials as compromised and rotate/revoke them.
+The original policy contains an AWS access-key pair in plaintext. The values are intentionally preserved in `private-artifacts/policy_gamania.json` because this is a closed research repository.
 
 ## Device properties
 
@@ -60,7 +60,8 @@ Both policies request identifiers and environment properties including bundle id
 
 ## Artifacts
 
-- `artifacts/policy_default.redacted.json`
-- `artifacts/policy_gamania.redacted.json`
+- `private-artifacts/policy_default.json`
+- `private-artifacts/policy_gamania.json`
+- redacted comparison copies under `artifacts/`
 
-Policy key fields and cloud credentials are removed from public artifacts.
+The private artifacts retain all policy fields and cloud credentials. Keep the repository private; secret scanning or push protection may flag the legacy policy.

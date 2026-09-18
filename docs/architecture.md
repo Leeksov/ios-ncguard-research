@@ -52,7 +52,7 @@ The decoded indicator set contains `send`, `sendto`, `sendmsg`, `recv`, `recvfro
 
 ### Reporting
 
-The default policy submits through HTTPS/CloudFront to `bunnahabhain.ncsoft.com`. The legacy Gamania policy selects an S3 backend. Credentials are redacted from repository artifacts.
+The default policy submits through HTTPS/CloudFront to `bunnahabhain.ncsoft.com`. The legacy Gamania policy selects an S3 backend. The recovered legacy AWS credentials are intentionally retained in the private artifact.
 
 ## Interface table
 

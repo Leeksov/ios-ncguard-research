@@ -1,0 +1,6 @@
+framework module iOSWrapper {
+  umbrella header "iOSWrapper.h"
+  export *
+
+  module * { export * }
+}

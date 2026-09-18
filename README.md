@@ -4,7 +4,7 @@ Reverse engineering notes for the ARM64 iOS framework `iOSWrapper` (`corp.ncsoft
 
 Analyzed framework SHA-256: `04d5adfda4dcfa97874aeddf20276e4c5bdd3fa3c16591868f06ade75d334049`.
 
-> Defensive research only. The original application, framework binary, IDA database, and live credentials are intentionally not included.
+> **Private repository.** It intentionally contains the proprietary framework, embedded resources, recovered policies, and the legacy AWS credentials. Do not make the repository public.
 
 ## Key findings
 
@@ -14,7 +14,7 @@ Analyzed framework SHA-256: `04d5adfda4dcfa97874aeddf20276e4c5bdd3fa3c16591868f0
 - Recovered both embedded RASP policies with Chomper/Unicorn.
 - Mapped anti-debug, jailbreak, integrity, hook, VPN, and reporting subsystems.
 - Recovered the public `ctor_0..ctor_4` ABI and `IOSWRAPPER_INTERFACE` table.
-- Identified hardcoded AWS credentials in the legacy Gamania policy; public artifacts are redacted.
+- Identified hardcoded AWS credentials in the legacy Gamania policy; the original values are retained in the private policy artifact.
 - Tested the external `embedded` resource with the recovered custom decoder. Its output remains high-entropy and apparently requires another key table or processing layer.
 
 ## Repository layout
@@ -23,9 +23,17 @@ Analyzed framework SHA-256: `04d5adfda4dcfa97874aeddf20276e4c5bdd3fa3c16591868f0
 artifacts/
   iOSWrapper_rasp_analysis.json       structured analysis report
   iOSWrapper_rasp_xor_strings.json    complete address → plaintext table
-  policy_default.redacted.json        recovered default policy
-  policy_gamania.redacted.json        recovered legacy policy
-
+  policy_default.redacted.json        redacted comparison copy
+  policy_gamania.redacted.json        redacted comparison copy
+private-artifacts/
+  policy_default.json                 recovered default policy
+  policy_gamania.json                 recovered legacy policy, including AWS credentials
+  embedded_decrypted_full.bin         output of the recovered policy transform
+samples/iOSWrapper.framework/
+  iOSWrapper                          proprietary ARM64 framework binary
+  embedded                            proprietary external resource
+  Headers/ Modules/ _CodeSignature/   original framework metadata
+  Info.plist PrivacyInfo.xcprivacy
 docs/
   architecture.md
   embedded-resource.md
@@ -78,7 +86,7 @@ Requirements:
 - Chomper 0.3.8
 - Unicorn 2.x
 - a compatible iOS rootfs
-- an authorized copy of `iOSWrapper`
+- the included `samples/iOSWrapper.framework/iOSWrapper` binary
 
 ```bash
 pip install -r requirements.txt
@@ -88,7 +96,7 @@ python scripts/dump_policies_chomper.py \
   --output ./recovered
 ```
 
-The original binary is not redistributed by this repository.
+The proprietary binary and resources are intentionally retained because this repository is private. The default script path can point to `samples/iOSWrapper.framework/iOSWrapper`.
 
 ## Documentation
 

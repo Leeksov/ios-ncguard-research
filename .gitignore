@@ -9,8 +9,5 @@ rootfs/
 *.id2
 *.nam
 *.til
-# Do not commit proprietary binaries or unredacted policy material
-iOSWrapper
-Aion2-IOS-Shipping
-embedded
-*unredacted*
+# Private repository: proprietary samples and recovered policies are tracked intentionally
+# Keep reverse-engineering databases and local environments excluded
