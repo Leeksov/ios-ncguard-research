@@ -1,0 +1,2 @@
+chomper==0.3.8
+unicorn>=2.0.0

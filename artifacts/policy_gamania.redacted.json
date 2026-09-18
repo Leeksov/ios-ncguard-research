@@ -1,0 +1,43 @@
+{
+  "main_policy/key": "REDACTED",
+  "main_policy/id": "com.gamania.iOS.local",
+  "main_policy/version": 2022071899,
+  "main_policy/deploy_date": 2022071825,
+  "report_config/protocol": "https",
+  "report_config/target_url": "ncgm-tw-policy.s3-ap-southeast-1.amazonaws.com/",
+  "report_config/upload_method": "s3",
+  "report_config/s3/bucket_name": "ncgm-tw-log",
+  "report_config/s3/akey": "REDACTED",
+  "report_config/s3/skey": "REDACTED",
+  "report_config/s3/region": "ap-southeast-1",
+  "report_config/s3/acc": true,
+  "feature_policy/app_guard/id": "E5Jbb70TQsvIsB9X",
+  "feature_policy/app_guard/detection_key": [
+    "D0.DP0",
+    "M0.MP0",
+    "H0.HP0",
+    "H0.HP2",
+    "J0.J1"
+  ],
+  "feature_policy/device_info/property_name": [
+    "NSBundle.bundleIdentifier",
+    "uname.sysname",
+    "uname.nodename",
+    "uname.release",
+    "uname.version",
+    "uname.machine",
+    "NSLocale.currentLocale.localeIdentifier",
+    "NSLocale.systemLocale.localeIdentifier",
+    "NSTimeZone.localTimeZone",
+    "NSTimeZone.systemTimeZone",
+    "NsPathUtilities.NSUserName",
+    "NsPathUtilities.NSFullUserName",
+    "NsPathUtilities.NSHomeDirectory",
+    "UIDevice.name",
+    "UIDevice.systemName",
+    "UIDevice.systemVersion",
+    "UIDevice.model",
+    "UIDevice.localizedModel",
+    "UIDevice.UUIDString"
+  ]
+}

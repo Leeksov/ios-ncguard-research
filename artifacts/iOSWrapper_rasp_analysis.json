@@ -1,0 +1,450 @@
+{
+  "schema": "iOSWrapper.rasp_analysis.v1",
+  "binary": {
+    "name": "iOSWrapper",
+    "bundle_id": "corp.ncsoft.iOSWrapper",
+    "framework_version": "2026.08.03.f248a2b5",
+    "minimum_ios": "12.0"
+  },
+  "evidence": {
+    "xor_table_file": "iOSWrapper_rasp_xor_strings.json",
+    "xor_table_sha256": "a1e4c68349d99d1ee5b7883b5b0cb09052b840d3f31ebe4033fcdb17335e7f5c",
+    "call_sites": 300,
+    "unique_blob_key_pairs": 180,
+    "unique_plaintexts": 179,
+    "unresolved": 0,
+    "ida_comments": {
+      "call_sites_verified": 300,
+      "blob_addresses_verified": 180
+    }
+  },
+  "xor_decoder": {
+    "wrapper": "sub_F9554",
+    "constructor": "sub_F9388",
+    "xor_loop": "sub_F9498",
+    "plaintext_accessor": "sub_ED8A0",
+    "cleanup": "sub_F9628",
+    "algorithm": "plaintext[i] = encrypted[i] XOR key[i % 4]",
+    "note": "Only the first four key bytes are effective, matching sub_F9498."
+  },
+  "public_api": [
+    {
+      "export": "ctor_0",
+      "address": "0x6BF58",
+      "header_name": "exported_initialize",
+      "behavior": "Dispatches through singleton callback object at +0x20."
+    },
+    {
+      "export": "ctor_1",
+      "address": "0x6BED0",
+      "header_name": "addData",
+      "behavior": "Dispatches through singleton callback object at +0x40."
+    },
+    {
+      "export": "ctor_2",
+      "address": "0x6BFA4",
+      "header_name": "receivedHandler",
+      "behavior": "Dispatches through singleton callback object at +0x60; returns 17000."
+    },
+    {
+      "export": "ctor_3",
+      "address": "0x6BFF8",
+      "header_name": "addGameInteraction",
+      "behavior": "Dispatches through singleton callback object at +0x80; returns 17000."
+    },
+    {
+      "export": "ctor_4",
+      "address": "0x6C04C",
+      "header_name": "getInterface",
+      "behavior": "Returns a locked singleton IOSWRAPPER_INTERFACE table."
+    }
+  ],
+  "interface": {
+    "table_address_storage": "0x426B18",
+    "size": 56,
+    "slots": [
+      {
+        "index": "0-3",
+        "target": "sub_6C124",
+        "role": "reserved/dummy ABI slots; all alias the decompression implementation"
+      },
+      {
+        "index": 4,
+        "target": "sub_6C124",
+        "role": "decompressZRFile"
+      },
+      {
+        "index": 5,
+        "target": "sub_6C188",
+        "role": "releaseZRFile"
+      },
+      {
+        "index": 6,
+        "target": "sub_6C1C0",
+        "role": "setPluginPolicyHandler"
+      }
+    ]
+  },
+  "rasp_subsystems": [
+    {
+      "name": "anti_debug",
+      "evidence": [
+        {
+          "address": "0x13CBE8",
+          "behavior": "syscall(26,31,0,0), equivalent to ptrace PT_DENY_ATTACH"
+        },
+        {
+          "address": "0x13CACC",
+          "behavior": "dlopen/dlsym resolution and call of ptrace"
+        },
+        {
+          "address": "0x13CC30",
+          "behavior": "sysctl KERN_PROC_PID and P_TRACED (0x800) test"
+        },
+        {
+          "address": "0x13CD68",
+          "behavior": "isatty(1) probe"
+        },
+        {
+          "address": "0xF9E88",
+          "behavior": "getenv-based environment probe"
+        },
+        {
+          "address": "0xFA3EC",
+          "behavior": "__NSGetEnviron scan"
+        }
+      ]
+    },
+    {
+      "name": "jailbreak",
+      "evidence": [
+        {
+          "address": "0xF9A40",
+          "behavior": "fork-based sandbox/jailbreak probe"
+        },
+        {
+          "address": "0x12B2E4",
+          "behavior": "jailbreak/anti-tamper check dispatcher"
+        },
+        {
+          "address": "0x12AA68",
+          "behavior": "jailbreak feature orchestration"
+        },
+        {
+          "address": "0x105C5C",
+          "behavior": "builds filesystem artifact check definitions"
+        },
+        {
+          "address": "0x108474",
+          "behavior": "builds additional jailbreak/runtime check definitions"
+        }
+      ]
+    },
+    {
+      "name": "integrity_and_hook_detection",
+      "evidence": [
+        {
+          "address": "0x130588",
+          "behavior": "Mach-O image/section integrity processing"
+        },
+        {
+          "address": "0x130868",
+          "behavior": "Mach-O/runtime integrity processing"
+        },
+        {
+          "address": "0x130714",
+          "behavior": "dyld image enumeration"
+        },
+        {
+          "address": "0x13D020",
+          "behavior": "resolves image index/header then invokes Mach-O parser"
+        },
+        {
+          "address": "0x13D1CC",
+          "behavior": "parses Mach-O header, segments, sections and integrity state"
+        },
+        {
+          "address": "0x13D12C",
+          "behavior": "dyld image lookup"
+        },
+        {
+          "address": "0x13D9E0",
+          "behavior": "dyld/Mach-O integrity path"
+        },
+        {
+          "address": "0x13DDEC",
+          "behavior": "dyld/Mach-O integrity path"
+        }
+      ]
+    },
+    {
+      "name": "network_and_vpn_detection",
+      "evidence": "Decoded symbols cover send/sendto/sendmsg/recv/recvfrom/recvmsg and tap/ppp/ipsec/tun/utun interface families; resolution is runtime-oriented rather than direct imports."
+    },
+    {
+      "name": "policy_and_reporting",
+      "evidence": "Decoded production/alpha/beta AppGuard policy and LogNCrash endpoints, policy.json, monitor and block paths; House policy classes and RedSharkAnalyticsServices bridge detections into reporting."
+    }
+  ],
+  "type_evidence": [
+    "Feature_AntiDebug",
+    "Feature_JailBreak",
+    "Feature_Integrity",
+    "Feature_AppGuard",
+    "Feature_DeviceInfo",
+    "Feature_House",
+    "Policy variants"
+  ],
+  "decoded_indicator_categories": {
+    "jailbreak_filesystem": {
+      "call_site_count": 56,
+      "unique_plaintext_count": 30,
+      "functions": {
+        "sub_105C5C": 20,
+        "sub_108474": 15,
+        "sub_114E64": 1,
+        "sub_11C5B8": 1,
+        "sub_11C714": 1,
+        "sub_11C7F0": 1,
+        "sub_1217DC": 1,
+        "sub_1224BC": 1,
+        "sub_126368": 1,
+        "sub_126860": 1,
+        "sub_12708C": 1,
+        "sub_1282F8": 1,
+        "sub_129184": 1,
+        "sub_1296F0": 1,
+        "sub_13CDB4": 1,
+        "sub_13D530": 1,
+        "sub_13D9E0": 1,
+        "sub_13DDEC": 1,
+        "sub_13DF9C": 1,
+        "sub_13E208": 1,
+        "sub_13EB88": 1,
+        "sub_13EE58": 1,
+        "sub_FA0AC": 1
+      },
+      "indicators": [
+        "///././Library//./MobileSubstrate///DynamicLibraries///././/!ABypass2.dylib",
+        "/Applications/Cydia.app",
+        "/Applications/Sileo-Nightly.app",
+        "/Applications/Sileo.app",
+        "/Applications/Zebra.app",
+        "/Frameworks/CydiaSubstrate.framework/CydiaSubstrate",
+        "/Library/MobileSubstrate/DynamicLibraries/",
+        "/Library/MobileSubstrate/DynamicLibraries/AdaptiveHome.dylib",
+        "/Library/MobileSubstrate/DynamicLibraries/AppFirewall.dylib",
+        "/Library/MobileSubstrate/MobileSubstrate.dylib",
+        "/bin/bash",
+        "/bin/sh",
+        "/etc/apt",
+        "/private/var/lib/apt",
+        "/private/var/lib/cydia",
+        "/private/var/tmp/cydia.log",
+        "/usr/sbin/frida-server",
+        "/usr/sbin/sshd",
+        "/var/lib/apt",
+        "/var/lib/cydia",
+        "/var/tmp/cydia.log",
+        "CydiaSubstrate",
+        "MobileSubstrate.dylib",
+        "SubstrateLoader.dylib",
+        "TweakInject.dylib",
+        "frida-ios-dump",
+        "libsubstitute.dylib",
+        "libsubstrate.dylib",
+        "substitute",
+        "substitute-loader.dylib"
+      ]
+    },
+    "anti_debug_environment": {
+      "call_site_count": 7,
+      "unique_plaintext_count": 6,
+      "functions": {
+        "sub_108474": 4,
+        "sub_13CACC": 1,
+        "sub_F9654": 1,
+        "sub_F9E88": 1
+      },
+      "indicators": [
+        "DYLD_INSERT_LIBRARIES",
+        "NHN_JB_TEST",
+        "Target Debug",
+        "debugger",
+        "isatty",
+        "ptrace"
+      ]
+    },
+    "integrity_and_hooking": {
+      "call_site_count": 35,
+      "unique_plaintext_count": 11,
+      "functions": {
+        "sub_12291C": 8,
+        "sub_108474": 4,
+        "sub_F37D8": 4,
+        "sub_130F9C": 2,
+        "sub_132CB8": 2,
+        "sub_13D1CC": 2,
+        "sub_13DB44": 2,
+        "sub_13E6BC": 2,
+        "sub_13E9DC": 2,
+        "sub_F3E10": 2,
+        "sub_FACC0": 2,
+        "sub_130868": 1,
+        "sub_130A5C": 1,
+        "sub_FA0AC": 1
+      },
+      "indicators": [
+        "Exported function patched RET;",
+        "Signature integrity",
+        "TEXT segment integrity",
+        "_Z12hookingSVC80v",
+        "__TEXT",
+        "__const",
+        "__text",
+        "__zDATA",
+        "checkSystemAPIHook_detected_in_load",
+        "checkValidSvcCallHook_detected_in_load",
+        "signer integrity"
+      ]
+    },
+    "network_interception_vpn": {
+      "call_site_count": 25,
+      "unique_plaintext_count": 7,
+      "functions": {
+        "sub_128480": 6,
+        "sub_12930C": 6,
+        "sub_129878": 6,
+        "sub_129CE0": 6,
+        "sub_13FE78": 1
+      },
+      "indicators": [
+        "recv",
+        "recvfrom",
+        "recvmsg",
+        "send",
+        "sendmsg",
+        "sendto",
+        "tap/ppp/ipsec0/tun/ipsec/utun"
+      ]
+    },
+    "policy_and_reporting": {
+      "call_site_count": 28,
+      "unique_plaintext_count": 20,
+      "functions": {
+        "sub_12291C": 4,
+        "sub_11AB08": 3,
+        "sub_EE5E4": 3,
+        "sub_122124": 2,
+        "sub_EE830": 2,
+        "-[AGNController initialize]": 1,
+        "sub_108474": 1,
+        "sub_112DD8": 1,
+        "sub_113470": 1,
+        "sub_1148A8": 1,
+        "sub_117C60": 1,
+        "sub_119758": 1,
+        "sub_11A5A4": 1,
+        "sub_11F8F0": 1,
+        "sub_11FC94": 1,
+        "sub_120458": 1,
+        "sub_120890": 1,
+        "sub_120F08": 1,
+        "sub_13F218": 1
+      },
+      "indicators": [
+        "AppGuard",
+        "Secured by NHN AppGuard",
+        "checkAppGuardBinaryPatch1",
+        "checkAppGuardBinaryPatch2",
+        "checkSystemAPIHook_detected_in_load",
+        "checkValidSvcCallHook_detected_in_load",
+        "com.nhn.appguardCheckQueue",
+        "com.nhnent.appguardBlockQueue",
+        "com.nhnent.appguardPinningQueue",
+        "com.nhnent.appguardPolicyQueue",
+        "detected",
+        "http://alpha-agd-policy.nhn.com/v1/block",
+        "http://beta-agd-policy.nhn.com/v1/block",
+        "https://agd-policy.nhn.com/monitor/l",
+        "https://alpha-api-logncrash.cloud.toast.com",
+        "https://api-appguard-policy.cloud.toast.com/v1/block",
+        "https://api-logncrash.cloud.toast.com",
+        "https://beta-api-logncrash.cloud.toast.com",
+        "policy.json",
+        "sandbox detect"
+      ]
+    },
+    "protected_runtimes": {
+      "call_site_count": 6,
+      "unique_plaintext_count": 3,
+      "functions": {
+        "sub_108474": 1,
+        "sub_12291C": 1,
+        "sub_12B2E4": 1,
+        "sub_130714": 1,
+        "sub_130868": 1,
+        "sub_F3E10": 1
+      },
+      "indicators": [
+        "Flutter",
+        "UnityFramework",
+        "il2cpp"
+      ]
+    }
+  },
+  "zr_container": {
+    "decompress_entry": "sub_6C124",
+    "implementation": "sub_53BAC -> sub_6652C/sub_66564",
+    "header_minimum_size": 40,
+    "magic_check": "dword[1] XOR dword[0] == 0x18C85EC8",
+    "output_size": "dword[9] XOR dword[0]",
+    "header_decoder": "sub_66410",
+    "checksum": "sub_72CEC, seed 415784648"
+  },
+  "external_embedded_resource": {
+    "path": "embedded",
+    "size": 6820,
+    "sha256": "36341c30dc4b8bfb955f468e792870eed5ce4d8f43056fdaa6d3a5d7e492464f",
+    "entropy": 7.978,
+    "status": "custom_decoder_executed_output_still_high_entropy",
+    "evidence": [
+      "It is not a direct ZR container: dword[0] XOR dword[1] is 0xDE2CCB5C, not 0x18C85EC8.",
+      "InitFunc_8 at 0x6127C embeds a separate 6820-byte opaque blob from 0x32000F into global vector 0x426AC8.",
+      "sub_60440 returns the internal 6820-byte blob, or a 1236-byte alternate, for plugin initialization; publisherCode 'gamania' selects the alternate.",
+      "The external and internal 6820-byte blobs differ and their bytewise XOR has no recognizable plaintext or standard container signature.",
+      "No literal or decoded reference to filename 'embedded' exists in iOSWrapper; loading is likely performed by the host executable or packaging layer.",
+      "The NSData AES-ECB protection hook at sub_11208C/sub_1129F8 expects a different 76-byte header and does not match this file.",
+      "Chomper execution of sub_6D90C/sub_53BA8 with seed 0xCE099903 produced 6816 high-entropy bytes (SHA-256 df7354c36d60a3ae9fa4ae785fecdcaea2516bab3191c10e471f5bc8cbe5e6d8); therefore this external blob does not use the internal policy table at 0x322CF4."
+    ]
+  },
+  "chomper_emulation": {
+    "version": "0.3.8",
+    "rootfs": "/Users/leeksov/rootfs/ios/",
+    "validated_decoder": "sub_6D90C initializes the key/IV context from the leading 32-bit seed and table 0x322CF4; sub_53BA8/sub_538EC decrypts the remaining bytes.",
+    "recovered_files": [
+      {
+        "path": "iOSWrapper_policy_default.json",
+        "plaintext_size": 6804,
+        "sha256": "d425bebbf3cdecc2ca47b944df8aab0c390223125de93ef008b6cb49c1e83882"
+      },
+      {
+        "path": "iOSWrapper_policy_gamania.json",
+        "plaintext_size": 1224,
+        "sha256": "f4a6ff7f2e5567bd6c39c7d3b47bd3ca0accc3f3e63a111e0af5e90d1de1f44a"
+      }
+    ],
+    "external_output": {
+      "path": "embedded_decrypted_full.bin",
+      "size": 6816,
+      "sha256": "df7354c36d60a3ae9fa4ae785fecdcaea2516bab3191c10e471f5bc8cbe5e6d8",
+      "entropy": 7.974122,
+      "interpretation": "Still ciphertext or opaque binary; not valid policy plaintext under this framework's internal table."
+    }
+  },
+  "limitations": [
+    "Static analysis and bounded emulation do not prove every runtime branch or server protocol.",
+    "The high-entropy embedded resource remains opaque; a runtime trace in the host application is required to identify its loader and any key derivation.",
+    "Decoded string categorization is heuristic and categories can overlap."
+  ]
+}

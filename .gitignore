@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+recovered/
+rootfs/
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+# Do not commit proprietary binaries or unredacted policy material
+iOSWrapper
+Aion2-IOS-Shipping
+embedded
+*unredacted*
