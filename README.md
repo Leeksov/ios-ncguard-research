@@ -2,6 +2,8 @@
 
 Reverse engineering notes for the ARM64 iOS framework `iOSWrapper` (`corp.ncsoft.iOSWrapper`, version `2026.08.03.f248a2b5`). The work covers string obfuscation, anti-debugging, jailbreak checks, Mach-O integrity verification, network-hook detection, policy recovery, and the public wrapper ABI.
 
+Analyzed framework SHA-256: `04d5adfda4dcfa97874aeddf20276e4c5bdd3fa3c16591868f06ade75d334049`.
+
 > Defensive research only. The original application, framework binary, IDA database, and live credentials are intentionally not included.
 
 ## Key findings
